@@ -1,6 +1,6 @@
 # MboxReader
 
-A Swift reader for mbox files, the format that Apple Mail, Thunderbird, Gmail (through Google Takeout) and Unix mail programs use to export a mailbox. [RFC 4155](https://www.rfc-editor.org/rfc/rfc4155) describes the format and registers its media type, `application/mbox`.
+A Swift reader and writer for mbox files, the format that Apple Mail, Thunderbird, Gmail (through Google Takeout) and Unix mail programs use to export a mailbox. [RFC 4155](https://www.rfc-editor.org/rfc/rfc4155) describes the format and registers its media type, `application/mbox`.
 
 An mbox file holds messages one after another. Each starts with a "From " line that gives the envelope sender and the time the message arrived, and ends with an empty line. MboxReader returns each message as RFC 5322 data, which a MIME reader such as [MimeReader](https://github.com/hughbe/MimeReader) can read.
 
@@ -28,6 +28,19 @@ for message in try MboxReader(contentsOf: url) {
 `url` can be an mbox file or a folder that Apple Mail exported, such as `Inbox.mbox`, which has the messages in a file named `mbox`. The file is mapped into memory and each message is copied out as iteration reaches it, so a large export doesn't need to fit in memory.
 
 `MboxReader(data:)` reads data that is already in memory.
+
+### Writing
+
+`MboxWriter` writes one message at a time, so a large mailbox doesn't need to fit in memory:
+
+```swift
+let writer = MboxWriter()
+for message in messages {
+    try file.write(contentsOf: writer.data(for: message.data, sender: message.sender, date: message.date))
+}
+```
+
+It writes `.mboxrd` unless you choose another format.
 
 ### Formats
 
