@@ -21,6 +21,10 @@ The file is mapped into memory, and each message is copied out as iteration reac
 - ``MboxReader``
 - ``MboxReader/Format``
 
+### Writing
+
+- ``MboxWriter``
+
 ### Messages
 
 - ``MboxMessage``
